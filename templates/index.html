@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mohammed Fuzail Saiyed - Portfolio</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom styles for the flash messages */
+        .flash-success { background-color: #d1e7dd; color: #0f5132; border-color: #badbcc; }
+        .flash-error { background-color: #f8d7da; color: #842029; border-color: #f5c2c7; }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans antialiased text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="max-w-6xl mx-auto p-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-indigo-600">Mohammed Fuzail Saiyed</h1>
+            <nav class="space-x-4">
+                <a href="#about" class="text-gray-600 hover:text-indigo-600 font-medium">About</a>
+                <a href="#projects" class="text-gray-600 hover:text-indigo-600 font-medium">Projects</a>
+                <a href="#contact" class="text-gray-600 hover:text-indigo-600 font-medium">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto p-6">
+
+        <!-- Flash Messages -->
+        <div class="mb-6">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="p-3 mb-2 rounded-lg border {% if category == 'success' %}flash-success{% else %}flash-error{% endif %} text-sm" role="alert">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+        </div>
+
+        <!-- 1. About Section -->
+        <section id="about" class="mb-12 py-16 bg-white rounded-xl shadow-lg">
+            <div class="text-center">
+                <div class="w-24 h-24 mx-auto mb-4 bg-indigo-600 rounded-full flex items-center justify-center text-white text-4xl font-bold">MS</div>
+                <h2 class="text-4xl font-extrabold text-gray-900 mb-2">Hello, I'm Mohammed Fuzail Saiyed</h2>
+                <p class="text-xl text-gray-600 mb-4">
+                    B.Tech Computer Engineering Student (CGPA: 8.66).
+                </p>
+                <p class="max-w-4xl mx-auto text-gray-700 leading-relaxed">
+                    I am a highly motivated developer proficient in Python, C/C++, Java, with a strong foundation in Database Management (MySQL/PostgreSQL) and software design principles. My experience ranges from building Data Analysis pipelines with Pandas to developing functional REST APIs with Flask. I am focused on applying technical knowledge to create efficient and scalable solutions, backed by numerous certifications in Cybersecurity and Object-Oriented Design.
+                </p>
+                <div class="mt-6">
+                    <a href="#contact" class="inline-block px-6 py-3 text-lg font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition duration-300 shadow-md">Get In Touch</a>
+                    <a href="https://www.linkedin.com/in/mohammed-fuzail-saiyed/" target="_blank" class="inline-block px-6 py-3 ml-4 text-lg font-semibold text-indigo-600 bg-indigo-100 rounded-lg hover:bg-indigo-200 transition duration-300 shadow-md">LinkedIn Profile</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Projects Section -->
+        <section id="projects" class="mb-12 py-12">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">My Core Projects</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- Project Card 1: Data Analysis -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Sales Data Analysis</h3>
+                    <p class="text-gray-600 mb-4 text-sm">A comprehensive data pipeline using Pandas to load, clean, analyze, and visualize sales records, identifying key trends in profit and regional unit sales.</p>
+                    <a href="https://github.com/FS1512/python-data-analysis.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+                
+                <!-- Project Card 2: Flask REST API -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">User Management API</h3>
+                    <p class="text-gray-600 mb-4 text-sm">A foundational REST API built with Flask to demonstrate CRUD operations (GET, POST, PUT, DELETE) for user data management.</p>
+                    <a href="https://github.com/FS1512/flask-rest-api.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+
+                <!-- Project Card 3: Portfolio Website (This Project) -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Portfolio Web App</h3>
+                    <p class="text-gray-600 mb-4 text-sm">A responsive personal website built with Flask and Tailwind CSS, featuring dynamic routing and a functional contact form.</p>
+                    <a href="https://github.com/FS1512/flask-personal-portfolio.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+
+                <!-- Project Card 4: Web Scraper -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">News Headline Web Scraper</h3>
+                    <p class="text-gray-600 mb-4 text-sm">A Python tool using requests and BeautifulSoup to fetch, parse, and save news headlines, demonstrating HTTP request handling and parsing.</p>
+                    <a href="https://github.com/FS1512/python-webscraper-app.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+                
+                <!-- Project Card 5: To-do App -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Persistent CLI To-Do App</h3>
+                    <p class="text-gray-600 mb-4 text-sm">An application showcasing Object-Oriented Design (OOD) and file handling for persistent storage of tasks.</p>
+                    <a href="https://github.com/FS1512/python-todo-app.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+
+                <!-- Project Card 6: CLI Calculator -->
+                <div class="bg-white p-6 rounded-lg shadow-xl border-t-4 border-indigo-500 hover:shadow-2xl transition duration-300">
+                    <h3 class="text-xl font-semibold text-indigo-700 mb-2">Basic CLI Calculator</h3>
+                    <p class="text-gray-600 mb-4 text-sm">A Python command-line utility demonstrating fundamental concepts like functions, dictionaries, and error handling (`try-except`).</p>
+                    <a href="https://github.com/FS1512/python-cli-calculator.git" class="text-sm text-indigo-500 hover:text-indigo-700 font-medium">View on GitHub &rarr;</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Contact Form -->
+        <section id="contact" class="py-12 bg-white rounded-xl shadow-lg border border-gray-100">
+            <h2 class="text-3xl font-bold text-gray-900 mb-8 text-center">Contact Me</h2>
+            <form action="{{ url_for('contact') }}" method="POST" class="max-w-lg mx-auto space-y-6">
+                
+                <div>
+                    <label for="name" class="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                    <input type="text" id="name" name="name" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                </div>
+
+                <div>
+                    <label for="email" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="email" id="email" name="email" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                </div>
+                
+                <div>
+                    <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                    <input type="phone" id="phone" name="phone" required
+                           class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150">
+                </div>
+
+                <div>
+                    <label for="message" class="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                    <textarea id="message" name="message" rows="4" required
+                              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-indigo-500 focus:border-indigo-500 transition duration-150"></textarea>
+                </div>
+
+                <div class="text-center">
+                    <button type="submit"
+                            class="px-8 py-3 text-lg font-semibold text-white bg-indigo-600 rounded-lg hover:bg-indigo-700 transition duration-300 shadow-lg transform hover:scale-105">
+                        Send Message
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="mt-12 bg-gray-900 text-white p-6 text-center">
+        <p>&copy; 2025 Mohammed Fuzail Saiyed. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
